@@ -4,7 +4,9 @@ A Streamlit app for interpolating and extrapolating univariate time series. Uplo
 
 It is aimed at social science data (demography, economics, sociology), where series are often short or widely spaced, such as a population measured every 5 years.
 
-> **Status:** `app.py` does not currently start. See [Known issues](#known-issues).
+**Web version:** https://nervoustechie.github.io/Approximator_TheNumbersAndNationsProject/
+
+It runs entirely in your browser, so the first visit can take a while to load. Your data is not uploaded to a server.
 
 ## Setup
 
@@ -20,6 +22,12 @@ pip install -r requirements.txt
 
 streamlit run app.py
 ```
+
+### Web version
+
+`index.html` runs the same `app.py` and `modules.py` in the browser with [stlite](https://github.com/whitphx/stlite), so there is no server that can go to sleep. GitHub Pages serves it from the root of `main`, and changes to those files go live on the next push. If you import a new package, add it to `requirements` in `index.html` too.
+
+To try it locally, run `python3 -m http.server` and open http://localhost:8000.
 
 ## Usage
 
@@ -91,6 +99,7 @@ These methods fit the shape of the existing data; they do not model what drives 
 ## Project structure
 
 ```
+├── index.html         # Web version: runs app.py in the browser with stlite
 ├── app.py             # Streamlit interface
 ├── modules.py         # Data loading and interpolation functions
 └── requirements.txt   # Dependencies
@@ -98,8 +107,7 @@ These methods fit the shape of the existing data; they do not model what drives 
 
 ## Known issues
 
-- **`app.py` has an `IndentationError`:** lines 47–79 are indented one level too deep.
-- **`app.py` imports `loadMultivariateData`, which `modules.py` does not define:** this raises an `ImportError`. Only univariate data is supported for now.
+- **Only univariate data is supported** for now.
 - **`rbf` raises a `TypeError`:** `RBFInterpolator` is called without its arguments.
 
 ## License

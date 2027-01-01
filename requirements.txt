@@ -4,7 +4,5 @@ pandas
 matplotlib
 scipy
 openpyxl
-prophet
-scikit-learn
 statsmodels
 plotly
