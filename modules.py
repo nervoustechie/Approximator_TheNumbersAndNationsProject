@@ -14,7 +14,7 @@ def loadUnivariateData(file, type):
         elif type == "xlsx":
             data = pd.read_excel(file)
         if data.shape[1] != 2:
-            st.error("Your file must have only two columns.")
+            st.error("Your file must have only two cLolumns.")
             return None
         if not pd.api.types.is_numeric_dtype(data.iloc[:, 1]):
             st.error("The second column must contain numeric data.")
