@@ -3,10 +3,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from scipy import interpolate, stats
-from prophet import Prophet
 import plotly.express as px
-from sklearn.metrics import mean_absolute_error, mean_squared_error
-from modules import loadMultivariateData, loadUnivariateData, pchip, piecewiseLinear, cubicSpline, leastSquares
+from modules import loadUnivariateData, pchip, piecewiseLinear, cubicSpline, leastSquares
 # This is the Approximator app. 
 # This app is built using Streamlit, a framework for building web applications in Python.
 # This app is licensed under the MIT License.
@@ -44,39 +42,39 @@ The motivation behind this app is to provide a simple and user-friendly interfac
 
 
 st.set_page_config(layout="wide")
-    st.title("📈 Approximator – Social Data Time Series Interpolation")
-    st.text(appExplanation)
-    with st.expander("📘 Creator's Note"):
-        st.markdown("""
-    **The motivation behind this app** is to provide a simple and user-friendly interface for users to perform interpolation and extrapolation on their **univariate time series data** — that is, datasets where a single variable evolves over time.
-
-    I identified a need for a tool that allows users to easily **visualize** and **predict future values** based on historical data, without requiring deep mathematical or programming knowledge.
-
-    This app is particularly useful in fields such as **social sciences**, where data availability is often limited, and yet the need for forecasting and trend analysis is crucial.
-
-    - Supports both **CSV and Excel** formats, making it accessible to a wide range of users.  
-    - Designed to be **intuitive** and focused on usability.  
-    - Enables **prediction** even when data is sparse or spaced out (e.g., population measured every 5 years).
-
-    In disciplines like **demography, economics, and sociology**, extrapolation and interpolation are often used to estimate future values (e.g., population growth, economic indicators) from past trends.  
-
-    This app aims to make those techniques **more approachable**, especially for students, researchers, and policy analysts.
-
-    Whether you're estimating future populations, projecting economic metrics, or simply exploring trends, this tool helps you do so with ease.
-        """)
-
-
+st.title("📈 Approximator – Social Data Time Series Interpolation")
+st.text(appExplanation)
+with st.expander("📘 Creator's Note"):
     st.markdown("""
-    📁 Upload a CSV or Excel file with two columns:
-    - The first column should contain the independent variable (e.g. year).
-    - The second column should contain the dependent variable (e.g. population).
+**The motivation behind this app** is to provide a simple and user-friendly interface for users to perform interpolation and extrapolation on their **univariate time series data** — that is, datasets where a single variable evolves over time.
+
+I identified a need for a tool that allows users to easily **visualize** and **predict future values** based on historical data, without requiring deep mathematical or programming knowledge.
+
+This app is particularly useful in fields such as **social sciences**, where data availability is often limited, and yet the need for forecasting and trend analysis is crucial.
+
+- Supports both **CSV and Excel** formats, making it accessible to a wide range of users.  
+- Designed to be **intuitive** and focused on usability.  
+- Enables **prediction** even when data is sparse or spaced out (e.g., population measured every 5 years).
+
+In disciplines like **demography, economics, and sociology**, extrapolation and interpolation are often used to estimate future values (e.g., population growth, economic indicators) from past trends.  
+
+This app aims to make those techniques **more approachable**, especially for students, researchers, and policy analysts.
+
+Whether you're estimating future populations, projecting economic metrics, or simply exploring trends, this tool helps you do so with ease.
     """)
 
-    st.subheader("💬 Why do you want to do with our software?")
-    motivation = st.text_area("Let us know your goal or the story behind your data:", placeholder="E.g., 'I want to forecast future population growth based on historical trends.'")
 
-    if motivation:
-        st.success("Thanks for sharing your motivation! Let's get started. 🚀")
+st.markdown("""
+📁 Upload a CSV or Excel file with two columns:
+- The first column should contain the independent variable (e.g. year).
+- The second column should contain the dependent variable (e.g. population).
+""")
+
+st.subheader("💬 Why do you want to do with our software?")
+motivation = st.text_area("Let us know your goal or the story behind your data:", placeholder="E.g., 'I want to forecast future population growth based on historical trends.'")
+
+if motivation:
+    st.success("Thanks for sharing your motivation! Let's get started. 🚀")
 
 
 

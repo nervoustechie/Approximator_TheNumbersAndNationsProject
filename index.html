@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Approximator</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css" />
+  </head>
+  <body>
+    <noscript>Approximator needs JavaScript to run.</noscript>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
+
+      // Runs app.py in the visitor's browser, so there is no server to go to sleep.
+      mount(
+        {
+          requirements: ["pandas", "matplotlib", "scipy", "plotly", "openpyxl"],
+          entrypoint: "app.py",
+          files: {
+            "app.py": { url: "./app.py" },
+            "modules.py": { url: "./modules.py" },
+          },
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>
